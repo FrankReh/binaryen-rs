@@ -5490,6 +5490,16 @@ extern "C" {
     );
 }
 extern "C" {
+    pub fn BinaryenAddMemory(
+        module: BinaryenModuleRef,
+        name: *const ::std::os::raw::c_char,
+        initial: BinaryenIndex,
+        maximum: BinaryenIndex,
+        shared: bool,
+        memory64: bool,
+    );
+}
+extern "C" {
     pub fn BinaryenHasMemory(module: BinaryenModuleRef) -> bool;
 }
 extern "C" {
