@@ -2090,6 +2090,9 @@ extern "C" {
     pub fn BinaryenSubSatUVecI8x16() -> BinaryenOp;
 }
 extern "C" {
+    pub fn BinaryenMulVecI8x16() -> BinaryenOp;
+}
+extern "C" {
     pub fn BinaryenMinSVecI8x16() -> BinaryenOp;
 }
 extern "C" {
