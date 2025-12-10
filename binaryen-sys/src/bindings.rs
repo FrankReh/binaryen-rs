@@ -2018,16 +2018,16 @@ extern "C" {
     pub fn BinaryenBitselectVec128() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenRelaxedFmaVecF32x4() -> BinaryenOp;
+    pub fn BinaryenRelaxedMaddVecF32x4() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenRelaxedFmsVecF32x4() -> BinaryenOp;
+    pub fn BinaryenRelaxedNmaddVecF32x4() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenRelaxedFmaVecF64x2() -> BinaryenOp;
+    pub fn BinaryenRelaxedMaddVecF64x2() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenRelaxedFmsVecF64x2() -> BinaryenOp;
+    pub fn BinaryenRelaxedNmaddVecF64x2() -> BinaryenOp;
 }
 extern "C" {
     pub fn BinaryenLaneselectI8x16() -> BinaryenOp;
