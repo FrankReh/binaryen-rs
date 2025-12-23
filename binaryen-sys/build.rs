@@ -168,6 +168,7 @@ fn main() {
         .include("binaryen/src")
         .cpp_link_stdlib(None)
         .warnings(false)
+        .flag_if_supported("-Wno-unknown-warning-option")
         .cpp(true)
         .flag("-std=c++17")
         .compile("binaryen_shim");
