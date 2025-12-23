@@ -87,6 +87,7 @@ fn gen_passes() {
             }}
         }}
 
+        #[allow(dead_code)] // Don't know why this trait is here, but it has been for a long time.
         trait OptimizationPassDescription {{
             fn description(&self) -> &'static str;
         }}
