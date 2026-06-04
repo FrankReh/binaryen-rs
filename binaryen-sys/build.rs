@@ -40,8 +40,8 @@ fn gen_passes() {
         .map(|pass| {
             format!(
                 "/// {}\n{}",
-                pass.description.to_string(),
-                pass.id.to_string()
+                pass.description,
+                pass.id
             )
         })
         .collect();
@@ -51,8 +51,8 @@ fn gen_passes() {
         .map(|pass| {
             format!(
                 r#""{}" => Ok(OptimizationPass::{})"#,
-                pass.name.to_string(),
-                pass.id.to_string()
+                pass.name,
+                pass.id
             )
         })
         .collect();
@@ -62,8 +62,8 @@ fn gen_passes() {
         .map(|pass| {
             format!(
                 r#"OptimizationPass::{} => "{}""#,
-                pass.id.to_string(),
-                pass.description.to_string()
+                pass.id,
+                pass.description
             )
         })
         .collect();
@@ -119,8 +119,8 @@ fn gen_passes() {
         fromstrs = fromstrs.join(",\n"),
         descriptions = descriptions.join(",\n"),
         test_id = passes[0].id.to_string(),
-        test_name = passes[0].name.to_string(),
-        test_description = passes[0].description.to_string()
+        test_name = passes[0].name,
+        test_description = passes[0].description
     );
 
     let out_path = PathBuf::from(env::var("OUT_DIR").unwrap());
@@ -180,9 +180,7 @@ fn get_cpp_stdlib() -> Option<String> {
     env::var("TARGET").ok().and_then(|target| {
         if target.contains("msvc") {
             None
-        } else if target.contains("darwin") {
-            Some("c++".to_string())
-        } else if target.contains("freebsd") {
+        } else if target.contains("darwin") || target.contains("freebsd") {
             Some("c++".to_string())
         } else if target.contains("musl") {
             Some("static=stdc++".to_string())
