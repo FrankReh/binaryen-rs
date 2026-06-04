@@ -15,10 +15,13 @@ fn test_bindings_up_to_date() {
         .generate_comments(true)
         // https://github.com/rust-lang-nursery/rust-bindgen/issues/947#issuecomment-327100002
         .layout_tests(false)
-        .whitelist_function("Binaryen.*")
-        .whitelist_type("Binaryen.*")
-        .whitelist_function("translateToFuzz")
-        .whitelist_recursively(false)
+        .allowlist_function("Binaryen.*")
+        .allowlist_function("Relooper.*")
+        .allowlist_function("TypeBuilder.*")
+        .allowlist_function("ExpressionRunner.*")
+        .allowlist_function("translateToFuzz")
+        .allowlist_type("Binaryen.*") // Keeps some types from being dropped, despite no C calls using them
+        .allowlist_recursively(true)
         .generate()
         .expect("Unable to generate bindings")
         .to_string();
@@ -31,7 +34,7 @@ fn test_bindings_up_to_date() {
             return;
         }
 
-        for diff in diff::lines(&expected, &actual) {
+        for diff in diff::lines(&expected, actual) {
             match diff {
                 diff::Result::Both(_, s) => println!(" {}", s),
                 diff::Result::Left(s) => println!("-{}", s),
