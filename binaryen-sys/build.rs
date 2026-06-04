@@ -135,13 +135,13 @@ fn main() {
     gen_passes();
 
     let dst = cmake::Config::new("binaryen")
-        .define("BUILD_STATIC_LIB", "ON")
+        .define("BUILD_SHARED_LIBS:BOOL", "OFF")
         .define("ENABLE_WERROR", "OFF")
         .define("BUILD_TESTS", "OFF")
         .define("BUILD_TOOLS", "OFF")
         .build();
 
-    println!("cargo:rustc-link-search=native={}/build/lib", dst.display());
+    println!("cargo:rustc-link-search=native={}/lib", dst.display());
     println!("cargo:rustc-link-lib=static=binaryen");
 
     // We need to link against C++ std lib
@@ -151,12 +151,12 @@ fn main() {
 
     let mut cfg = cc::Build::new();
     if cfg.get_compiler().is_like_msvc() {
-        cfg.flag("/std:c++17");
+        cfg.flag("/std:c++20");
         // fixes: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
         // https://github.com/pepyakin/binaryen-rs/runs/8112353194?check_suite_focus=true#step:4:2391
         cfg.flag("/EHsc");
     } else {
-        cfg.flag("-std=c++17");
+        cfg.flag("-std=c++20");
     }
     cfg.file("Shim.cpp")
         // See binaryen-sys/binaryen/src/tools/CMakeLists.txt
@@ -171,7 +171,7 @@ fn main() {
         .warnings(false)
         .flag_if_supported("-Wno-unknown-warning-option")
         .cpp(true)
-        .flag("-std=c++17")
+        .flag("-std=c++20")
         .compile("binaryen_shim");
 }
 

@@ -2030,19 +2030,19 @@ extern "C" {
     pub fn BinaryenRelaxedNmaddVecF64x2() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenLaneselectI8x16() -> BinaryenOp;
+    pub fn BinaryenRelaxedLaneselectI8x16() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenLaneselectI16x8() -> BinaryenOp;
+    pub fn BinaryenRelaxedLaneselectI16x8() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenLaneselectI32x4() -> BinaryenOp;
+    pub fn BinaryenRelaxedLaneselectI32x4() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenLaneselectI64x2() -> BinaryenOp;
+    pub fn BinaryenRelaxedLaneselectI64x2() -> BinaryenOp;
 }
 extern "C" {
-    pub fn BinaryenDotI8x16I7x16AddSToVecI32x4() -> BinaryenOp;
+    pub fn BinaryenRelaxedDotI8x16I7x16AddSToVecI32x4() -> BinaryenOp;
 }
 extern "C" {
     pub fn BinaryenAnyTrueVec128() -> BinaryenOp;
@@ -2879,6 +2879,10 @@ extern "C" {
 extern "C" {
     pub fn BinaryenUnreachable(module: BinaryenModuleRef) -> BinaryenExpressionRef;
 }
+
+// binding (BinaryenMemoryOrder is `typedef uint8_t`)
+pub type BinaryenMemoryOrder = u8;
+
 extern "C" {
     pub fn BinaryenAtomicLoad(
         module: BinaryenModuleRef,
@@ -2887,6 +2891,7 @@ extern "C" {
         type_: BinaryenType,
         ptr: BinaryenExpressionRef,
         memoryName: *const ::std::os::raw::c_char,
+        order: BinaryenMemoryOrder,   // <-- new in 130
     ) -> BinaryenExpressionRef;
 }
 extern "C" {
@@ -2898,6 +2903,7 @@ extern "C" {
         value: BinaryenExpressionRef,
         type_: BinaryenType,
         memoryName: *const ::std::os::raw::c_char,
+        order: BinaryenMemoryOrder,   // <-- new in 130
     ) -> BinaryenExpressionRef;
 }
 extern "C" {
@@ -2910,6 +2916,7 @@ extern "C" {
         value: BinaryenExpressionRef,
         type_: BinaryenType,
         memoryName: *const ::std::os::raw::c_char,
+        order: BinaryenMemoryOrder,   // <-- new in 130
     ) -> BinaryenExpressionRef;
 }
 extern "C" {
@@ -2922,6 +2929,7 @@ extern "C" {
         replacement: BinaryenExpressionRef,
         type_: BinaryenType,
         memoryName: *const ::std::os::raw::c_char,
+        order: BinaryenMemoryOrder,   // <-- new in 130
     ) -> BinaryenExpressionRef;
 }
 extern "C" {
@@ -3168,7 +3176,6 @@ extern "C" {
         operands: *mut BinaryenExpressionRef,
         numOperands: BinaryenIndex,
         type_: BinaryenType,
-        isReturn: bool,
     ) -> BinaryenExpressionRef;
 }
 extern "C" {
@@ -5407,6 +5414,7 @@ extern "C" {
         initial: BinaryenIndex,
         maximum: BinaryenIndex,
         tableType: BinaryenType,
+        init: BinaryenExpressionRef, // <-- new in 130
     ) -> BinaryenTableRef;
 }
 extern "C" {
