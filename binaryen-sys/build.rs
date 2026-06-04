@@ -12,20 +12,30 @@ struct Pass {
 }
 
 fn read_passes() -> Vec<Pass> {
-    let re = Regex::new(r#"registerPass\(\s*"([^"]+)",\s*("[^"]+"\s*)+,\s*[^)]+\s*\);"#).unwrap();
+    // A description may be several adjacent C string literals (the compiler
+    // concatenates them). Capture the whole run with a non-capturing inner
+    // group, then extract each fragment.
+    let re =
+        Regex::new(r#"registerPass\(\s*"([^"]+)",\s*((?:"[^"]*"\s*)+),\s*[^)]+\s*\);"#).unwrap();
+    let fragment = Regex::new(r#""([^"]*)""#).unwrap();
 
     let mut passes: Vec<Pass> = vec![];
 
     let input =
         std::fs::read_to_string("binaryen/src/passes/pass.cpp").expect("Couldn't open pass.cpp");
     for caps in re.captures_iter(&input) {
-        let name = caps.get(1).unwrap().as_str();
-        let description = caps.get(2).unwrap().as_str().replace("\"", "");
+        let name = &caps[1];
+        // Adjacent literals concatenate with no separator; the spacing lives
+        // inside each fragment, so join with "".
+        let description: String = fragment
+            .captures_iter(&caps[2])
+            .map(|f| f.get(1).unwrap().as_str())
+            .collect();
 
         passes.push(Pass {
             id: name.to_lower_camel_case(),
             name: name.to_string(),
-            description: description.to_string(),
+            description,
         });
     }
 
