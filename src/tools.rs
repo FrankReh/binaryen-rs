@@ -31,14 +31,14 @@ pub fn translate_to_fuzz_mvp(seed: &[u8]) -> Module {
 mod tests {
     use super::translate_to_fuzz;
     use super::translate_to_fuzz_mvp;
-    use rand::{self, RngCore};
+    use rand::RngExt;
 
     #[test]
     fn test_translate_to_fuzz() {
         let mut seed = vec![0; 1000];
+        let mut rng = rand::rng();
         for _ in 0..1000 {
-            let mut rng = rand::thread_rng();
-            rng.fill_bytes(&mut seed);
+            rng.fill(&mut seed[..]);
             let module = translate_to_fuzz(&seed);
 
             assert!(module.is_valid());
@@ -48,9 +48,9 @@ mod tests {
     #[test]
     fn test_translate_to_fuzz_mvp() {
         let mut seed = vec![0; 1000];
+        let mut rng = rand::rng();
         for _ in 0..1000 {
-            let mut rng = rand::thread_rng();
-            rng.fill_bytes(&mut seed);
+            rng.fill(&mut seed[..]);
             let module = translate_to_fuzz_mvp(&seed);
 
             assert!(module.is_valid());
